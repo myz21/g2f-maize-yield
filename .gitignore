@@ -1,11 +1,7 @@
-# Data: kept on Kaggle (private dataset), never committed
-data/
+# Large genotype files from the original package are not used (too big for GitHub)
+*.vcf
+*.vcf.gz
 *.zip
-*.csv
-!submissions/*.csv
-!results/*.csv
-*.txt
-!requirements.txt
 
 # Python / notebooks
 __pycache__/

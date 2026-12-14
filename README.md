@@ -13,8 +13,12 @@ Metric: mean within-environment Pearson r.
 - Lokman Örküt (22050111022)
 
 ## Data
-The data are **not** stored in this repository. They are on Kaggle as a private
-dataset shared with the team. Place the extracted files under `data/` to run locally.
+The competition files we use are in `data/` (about 100 MB): trait, metadata, soil,
+weather and environmental covariate tables for training (2014 to 2025) and testing (2026),
+the 2,425-SNP numeric genotype file and the organisers' README. The original package also
+contains two VCF genotype files (2k and 400k sites, 58 MB and 417 MB); they are not used
+and are not stored here. The data licence is still being confirmed with the organisers,
+so this repository must stay private.
 
 ## Validation
 Train on 2014 to 2024, validate on 2025 (also 2023 and 2024). All preprocessing is fitted
