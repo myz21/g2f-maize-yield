@@ -1,0 +1,41 @@
+seen,mean_env_r,n_env,n_rows,model,fold
+görülmemiş,,0,30,B0 Dummy (ortalama),2021
+görülmüş,0.0,27,13598,B0 Dummy (ortalama),2021
+görülmemiş,,0,30,B1 Lokasyon ortalaması,2021
+görülmüş,0.0,27,13598,B1 Lokasyon ortalaması,2021
+görülmemiş,,0,30,B2 Hibrit ortalaması,2021
+görülmüş,0.2805792140972687,27,13598,B2 Hibrit ortalaması,2021
+görülmemiş,,0,30,B3 Hibrit/ebeveyn ort.,2021
+görülmüş,0.2805792140972687,27,13598,B3 Hibrit/ebeveyn ort.,2021
+görülmemiş,,0,30,S1 Genotip ridge (PCA50),2021
+görülmüş,0.16042295387838393,27,13598,S1 Genotip ridge (PCA50),2021
+görülmemiş,0.0,27,11022,B0 Dummy (ortalama),2022
+görülmüş,0.0,28,816,B0 Dummy (ortalama),2022
+görülmemiş,0.0,27,11022,B1 Lokasyon ortalaması,2022
+görülmüş,0.0,28,816,B1 Lokasyon ortalaması,2022
+görülmemiş,0.0,27,11022,B2 Hibrit ortalaması,2022
+görülmüş,0.5138422991520301,28,816,B2 Hibrit ortalaması,2022
+görülmemiş,0.2618664091969318,27,11022,B3 Hibrit/ebeveyn ort.,2022
+görülmüş,0.5138422991520301,28,816,B3 Hibrit/ebeveyn ort.,2022
+görülmemiş,0.198116938593935,27,11022,S1 Genotip ridge (PCA50),2022
+görülmüş,0.34116763425368796,28,816,S1 Genotip ridge (PCA50),2022
+görülmemiş,,0,75,B0 Dummy (ortalama),2023
+görülmüş,0.0,27,11540,B0 Dummy (ortalama),2023
+görülmemiş,,0,75,B1 Lokasyon ortalaması,2023
+görülmüş,0.0,27,11540,B1 Lokasyon ortalaması,2023
+görülmemiş,,0,75,B2 Hibrit ortalaması,2023
+görülmüş,0.4191330115623251,27,11540,B2 Hibrit ortalaması,2023
+görülmemiş,,0,75,B3 Hibrit/ebeveyn ort.,2023
+görülmüş,0.4191330115623251,27,11540,B3 Hibrit/ebeveyn ort.,2023
+görülmemiş,,0,75,S1 Genotip ridge (PCA50),2023
+görülmüş,0.32639063861896767,27,11540,S1 Genotip ridge (PCA50),2023
+görülmemiş,0.0,23,8737,B0 Dummy (ortalama),2024
+görülmüş,0.0,25,1225,B0 Dummy (ortalama),2024
+görülmemiş,0.0,23,8737,B1 Lokasyon ortalaması,2024
+görülmüş,0.0,25,1225,B1 Lokasyon ortalaması,2024
+görülmemiş,0.0,23,8737,B2 Hibrit ortalaması,2024
+görülmüş,0.5404163115995028,25,1225,B2 Hibrit ortalaması,2024
+görülmemiş,0.049608501896941035,23,8737,B3 Hibrit/ebeveyn ort.,2024
+görülmüş,0.5404163115995028,25,1225,B3 Hibrit/ebeveyn ort.,2024
+görülmemiş,-0.006068403857458563,23,8737,S1 Genotip ridge (PCA50),2024
+görülmüş,0.22555840910195255,25,1225,S1 Genotip ridge (PCA50),2024
