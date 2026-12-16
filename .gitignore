@@ -9,3 +9,12 @@ __pycache__/
 .ipynb_checkpoints/
 .venv/
 .env
+
+# LaTeX build files
+*.aux
+*.log
+*.out
+*.synctex.gz
+
+# Reports are kept locally, not in the repository
+reports/
