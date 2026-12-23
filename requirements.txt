@@ -2,6 +2,7 @@ numpy==2.3.4
 pandas==3.0.3
 scikit-learn==1.8.0
 matplotlib==3.10.8
+pyarrow==21.0.0
 jupyter
 nbconvert==7.16.6
 ipykernel==7.1.0
