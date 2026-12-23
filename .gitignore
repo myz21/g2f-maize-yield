@@ -8,6 +8,7 @@ __pycache__/
 *.pyc
 .ipynb_checkpoints/
 .venv/
+.venv-explore/
 .env
 
 # LaTeX build files

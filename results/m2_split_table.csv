@@ -1,6 +1,6 @@
-doğrulama yılı,eğitim yılları,eğitim satırı,eğitim ortamı,doğr. satırı,doğr. ortamı,doğr. hibriti,görülmüş hibrit satırı %
+validation year,training years,training rows,training envs,val. rows,val. envs,val. hybrids,seen-hybrid rows %
 2021,2014–2020,70860,190,13628,27,1181,99.8
 2022,2014–2021,84488,217,11838,28,553,6.9
 2023,2014–2022,96326,245,11615,27,556,99.4
 2024,2014–2023,107941,272,9962,25,1094,12.3
-2025 (kilitli test),2014–2024,117903,297,10694,24,1080,99.4
+2025 (locked test),2014–2024,117903,297,10694,24,1080,99.4
