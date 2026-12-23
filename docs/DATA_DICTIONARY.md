@@ -1,5 +1,7 @@
 # G2F 2026 Veri Sözlüğü
 
+> **Veriyi ilk kez inceliyorsanız önce [VERI_REHBERI.md](VERI_REHBERI.md) dosyasını okuyun.** Kısa ve tek bir örnek üzerinden anlatıyor. Bu doküman ise ayrıntılar için başvuru kaynağı.
+
 Bu doküman, `data/` klasöründeki yarışma dosyalarının her sütununun **ne anlama geldiğini**, **hangi tipte değer taşıdığını** ve dosyaların **birbirine nasıl bağlandığını** açıklar.
 
 Kaynaklar:
