@@ -28,6 +28,7 @@ from sklearn.decomposition import PCA
 from sklearn.ensemble import (BaggingRegressor, HistGradientBoostingRegressor,
                               RandomForestRegressor)
 from sklearn.linear_model import LinearRegression, Ridge
+from sklearn.neural_network import MLPRegressor
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.tree import DecisionTreeRegressor
@@ -119,6 +120,10 @@ def make_estimator(family, params):
         return RandomForestRegressor(n_jobs=-1, random_state=SEED, **p)
     if family == "HistGB":
         return HistGradientBoostingRegressor(early_stopping=False, random_state=SEED, **p)
+    if family == "MLP":
+        # fixed number of epochs (chosen on an inner split), no random early-stopping split
+        return make_pipeline(StandardScaler(),
+                             MLPRegressor(early_stopping=False, random_state=SEED, **p))
     raise ValueError(family)
 
 
