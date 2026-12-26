@@ -51,13 +51,18 @@ Run the notebooks in order from the `notebooks/` folder (each runs top to bottom
 | `04_explore_duckdb_profiling.ipynb` | Optional: DuckDB queries, ydata-profiling reports, PyGWalker (separate environment) | `reports/profiling/` |
 | `05_data_preprocessing.ipynb` | Explains every file and how the files join, quality checks, row and column cleaning, weather over the first 120 days after planting, environment feature table | `data/processed/*.parquet` |
 | `06_ensembles.ipynb` | M3 model comparison: B0–B3, ridge, decision tree, bagging, random forest, HistGB, voting, stacking, controlled comparisons E4–E5, paired bootstrap. About 15 minutes on 12 cores | `results/ens_*.csv`, `results/ens_tab_*.tex`, `results/figures/ens_fold_r.pdf` |
+| `07_mlp_combinations.ipynb` | Neural network (MLPRegressor) tuned on an inner split, then voting over all 11 subsets of Ridge, RF, HistGB and MLP, and stacking with and without the MLP, paired bootstrap | `results/mlp_*.csv`, `results/mlp_tab_main.tex`, `results/figures/mlp_voting_combos.pdf` |
+| `08_submission_2026.ipynb` | Competition submission: Voting (Ridge + RF + HistGB) with the notebook 06 settings, trained on 2014–2025, predicts the 2026 template and checks it against the template rules | `submissions/voting_rfg_2026.csv` |
 
-Notebook 06 reads the tables written by notebook 05, so run 05 first.
+Notebooks 06, 07 and 08 read the tables written by notebook 05, so run 05 first.
+
+The first EvalAI submission (`submissions/voting_rfg_2026.csv`, team TooHotEncoder) scored a mean
+within-environment r of 0.353 on the 2026 trials, close to the CV estimate of 0.357.
 
 Non-interactive run:
 ```bash
 cd notebooks
-for nb in 01_data_exploration 02_split_and_baseline 05_data_preprocessing 06_ensembles; do
+for nb in 01_data_exploration 02_split_and_baseline 05_data_preprocessing 06_ensembles 07_mlp_combinations 08_submission_2026; do
   jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 $nb.ipynb
 done
 ```
