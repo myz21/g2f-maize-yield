@@ -1,0 +1,9 @@
+stack,fold,Ridge,Random forest,HistGB,MLP
+Stacking R+F+G,2021,0.779,0.257,0.001,
+Stacking R+F+G+M,2021,0.762,0.107,0.0,0.171
+Stacking R+F+G,2022,0.839,0.405,0.0,
+Stacking R+F+G+M,2022,0.841,0.285,0.0,0.153
+Stacking R+F+G,2023,0.392,0.69,0.176,
+Stacking R+F+G+M,2023,0.373,0.672,0.168,0.045
+Stacking R+F+G,2024,0.518,0.651,0.333,
+Stacking R+F+G+M,2024,0.518,0.651,0.333,0.0
