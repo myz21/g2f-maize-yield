@@ -53,16 +53,25 @@ Run the notebooks in order from the `notebooks/` folder (each runs top to bottom
 | `06_ensembles.ipynb` | M3 model comparison: B0–B3, ridge, decision tree, bagging, random forest, HistGB, voting, stacking, controlled comparisons E4–E5, paired bootstrap. About 15 minutes on 12 cores | `results/ens_*.csv`, `results/ens_tab_*.tex`, `results/figures/ens_fold_r.pdf` |
 | `07_mlp_combinations.ipynb` | Neural network (MLPRegressor) tuned on an inner split, then voting over all 11 subsets of Ridge, RF, HistGB and MLP, and stacking with and without the MLP, paired bootstrap | `results/mlp_*.csv`, `results/mlp_tab_main.tex`, `results/figures/mlp_voting_combos.pdf` |
 | `08_submission_2026.ipynb` | Competition submission: Voting (Ridge + RF + HistGB) with the notebook 06 settings, trained on 2014–2025, predicts the 2026 template and checks it against the template rules | `submissions/voting_rfg_2026.csv` |
+| `09_new_features.ipynb` | Three features from earlier-year traits (plant height, flowering × heat, Finlay–Wilkinson stability) added to Voting, same CV and paired bootstrap. None improved the score | `results/nf_*.csv` |
+| `10_g2f_voting4.ipynb` | Independent pipeline that reads the raw files directly: Voting4 = Ridge + RF + HistGB + GBLUP with dominance PCs and reaction-norm features, history from earlier years only, executable leakage checks, CV 2021–2024, locked 2025 test, 2026 submission | `results/g2f/`, `submissions/voting4_g2f_2026.csv` |
+| `11_locked_test_and_errors.ipynb` | Locked 2025 test of Voting (notebook 06) against B3 with bootstrap intervals, error analysis on the validation folds (per-field r, hard field types, one concrete failure), MAE/RMSE/R² table | `results/test2025_*.csv`, `results/err_*.csv`, `results/other_metrics.csv`, `results/figures/err_field_r.pdf` |
 
-Notebooks 06, 07 and 08 read the tables written by notebook 05, so run 05 first.
+Notebooks 06, 07, 08, 09 and 11 read the tables written by notebook 05, so run 05 first.
+Notebook 10 does not use `src/` or `data/processed/`: it reads `data/Training_Data` and
+`data/Testing_Data` directly. Its locked 2025 cell runs only once (it writes `results/g2f/.test2025_done`).
 
-The first EvalAI submission (`submissions/voting_rfg_2026.csv`, team TooHotEncoder) scored a mean
-within-environment r of 0.353 on the 2026 trials, close to the CV estimate of 0.357.
+EvalAI submissions (team TooHotEncoder), mean within-environment r on the 2026 trials:
+
+| Submission | Model | CV r 2021–2024 | Locked 2025 r | 2026 r |
+|---|---|---|---|---|
+| `submissions/voting_rfg_2026.csv` | Voting (Ridge + RF + HistGB), notebook 08 | 0.357 | 0.454 | 0.353 |
+| `submissions/second_sent_submission_voting4.csv` | Voting4 (+ GBLUP), notebook 10 | 0.377 | 0.472 | 0.362 |
 
 Non-interactive run:
 ```bash
 cd notebooks
-for nb in 01_data_exploration 02_split_and_baseline 05_data_preprocessing 06_ensembles 07_mlp_combinations 08_submission_2026; do
+for nb in 01_data_exploration 02_split_and_baseline 05_data_preprocessing 06_ensembles 07_mlp_combinations 08_submission_2026 09_new_features 10_g2f_voting4 11_locked_test_and_errors; do
   jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 $nb.ipynb
 done
 ```
@@ -81,7 +90,8 @@ same `data/` folder.
   V = 2021, 2022, 2023, 2024. Results are reported as mean ± std over the four folds, and
   separately for hybrids seen and not seen in training.
 - **Locked local test:** 2025, used once at the end (M4). Its yields are not used in the EDA,
-  the data audit, training or tuning.
+  the data audit, training or tuning. Voting was scored on it first (notebook 11), Voting4
+  afterwards with its own frozen configuration (notebook 10).
 - **External test:** 2026 environments, scored on the EvalAI leaderboard.
 - Everything learned from data (means, hybrid/parent effects, imputation, PCA, model weights,
   stacking weights) is fitted on the training years of each fold only.
@@ -93,12 +103,6 @@ same `data/` folder.
 - `src/baselines.py`: baseline estimators (location mean, hybrid mean, hybrid/parent mean, genotype ridge)
 - `src/models.py`: feature builder (cross-fitted hybrid/parent effects, environment features, SNP PCA) and the model families
 - `src/experiments.py`: folds, per-fold scores, summaries, paired bootstrap
+- `src/new_features.py`: trait features for notebook 09 (height, flowering × heat, stability), built from earlier years only
 
-## Report (M3)
-The submitted PDF is `M3_Report.pdf` in the course ZIP. Its LaTeX source is not in this
-repository but is included in the ZIP under `reports/m3/`. To rebuild it after running the notebooks:
-```bash
-cd reports/m3
-python make_tables.py && python make_figures.py   # numbers.tex, tables/, figures/ from results/
-pdflatex M3_Report.tex && pdflatex M3_Report.tex
-```
+Generative AI use is documented in [`AI_USAGE.md`](AI_USAGE.md).
