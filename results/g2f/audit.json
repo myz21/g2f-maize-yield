@@ -1,0 +1,25 @@
+{
+  "plot_rows": 203185,
+  "generic_check_plot_rows_removed": 952,
+  "plots_missing_yield": 10211,
+  "plots_yield_gt_25": 0,
+  "env_hybrid_rows": 132254,
+  "environments": 321,
+  "location_rule_agreement_train": 1.0,
+  "envs_without_weather": 4,
+  "template_rows": 9489,
+  "template_duplicate_pairs": 0,
+  "template_envs": 27,
+  "template_envs_window_lt_120": 0,
+  "genotype_hybrids": 6277,
+  "genotype_snps": 2425,
+  "train_hybrids_without_genotype": 293,
+  "test_unseen_hybrids": 7716,
+  "test_parents_known_2_1_0": [
+    7113,
+    2132,
+    244
+  ],
+  "test_hybrids_without_genotype": 0,
+  "test_envs_unknown_location": 1
+}
