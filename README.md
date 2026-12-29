@@ -84,6 +84,22 @@ Its code, notebook `03_model_comparison.ipynb` and results are kept unchanged in
 hyperparameters. Run it from `m3_first_pipeline/notebooks/` (about 30 minutes). It reads the
 same `data/` folder.
 
+A guide to every file in `results/` (what it holds, which notebook wrote it, which report table
+uses it) is in [`results/README.md`](results/README.md).
+
+### Final report (`report.pdf`, M4)
+The M4 ZIP also contains the report sources in `reports/m4/` (this folder is not in the git
+repository). After the notebooks have run:
+```bash
+python reports/m4/make_tables.py    # tables/*.tex and results/test2025_boot.csv, from results/*.csv
+python reports/m4/make_figures.py   # figures/test2025_fields.pdf
+cd reports/m4 && pdflatex M4_Report.tex && pdflatex M4_Report.tex
+```
+Report figures: Fig. 2, 4 and 6 were drawn for the M3 report from the notebook 06 and
+`m3_first_pipeline/` results and are included as PDFs in `reports/m4/figures/`. Fig. 7 is
+`results/figures/err_field_r.pdf` (notebook 11).
+Tables IV and V read `results/ens_*`, `mlp_*`, `nf_*` and `results/g2f/`, Table VI the 2025 files.
+
 ## Validation design
 - Unit of modelling: one row per (environment, hybrid), the mean of replicate plots.
 - **Forward-chaining CV by year:** train on 2014 to V−1, validate on V, for

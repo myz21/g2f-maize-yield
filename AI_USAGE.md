@@ -13,6 +13,7 @@ to understand concepts better. All decisions, checks and the final content are o
 | M2 | Claude Code (Anthropic) | team |
 | M3 | Claude Sonnet 5.6 (Anthropic), Claude app | Lokman Örküt |
 | M3–M4 | Claude Code with Claude Opus 5.5 (Anthropic) | Muhammed Yıldız, Ayşe Atik |
+| M4 | GitHub Copilot | Ayşe Atik (notebook 10) |
 
 ## How we worked with the tool
 
@@ -36,6 +37,7 @@ to understand concepts better. All decisions, checks and the final content are o
 | M3 | English translation of notebooks 01–02 | Reviewed the wording | Notebooks rerun after translation with identical results |
 | M4 | Notebook 07 (MLP and model combinations), notebook 08 (2026 submission) | Chose the MLP grid on the inner split 2014–2019 → 2020 and the final model from CV only | Submission file checked for 9,489 rows and no missing values before upload |
 | M4 | Notebook 09 (three new features), notebook 11 (locked 2025 test, error analysis) | Proposed the feature ideas from the data and froze the model before 2025 was opened | 2025 scored once, notebook 11 rerun with identical numbers, results saved to `results/` |
+| M4 | Notebook 10 (Voting4: GBLUP as a fourth model, earlier-years-only history, dominance and reaction-norm features), written with GitHub Copilot | Ayşe chose the strategy and the added model, Copilot helped write the code | Six executable leakage checks in the notebook, all PASS. 2025 cell locked to one run |
 | M4 | Side experiment: rule-based 2025 predictions written by Claude, scored against our models | Designed the test: answers hidden, predictions frozen with a checksum before scoring | Checksum verified before scoring. Run after the model was locked, not used for any choice |
 | M4 | Report and slide drafts | Decided the content and the message, edited the text | Every number cross-checked against `results/*.csv` |
 
